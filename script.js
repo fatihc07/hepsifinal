@@ -23,7 +23,7 @@ const products = [
 
 const categoryList = document.getElementById("categoryList");
 categoryList.innerHTML = categories.map(c => `
-  <div class="category-item text-center p-2 border rounded-3 bg-white shadow-sm flex-shrink-0">
+  <div class="category-item text-center p-2 border rounded-3 bg-body shadow-sm flex-shrink-0">
     <img src="${c.img}" alt="${c.name}" class="rounded-circle mb-2">
     <div class="small fw-semibold">${c.name}</div>
   </div>
@@ -69,3 +69,37 @@ document.getElementById("locationBtn").addEventListener("click", () => {
   const el = document.getElementById("locationText");
   el.textContent = cities[(cities.indexOf(el.textContent) + 1) % cities.length];
 });
+
+// Tema (Açık / Koyu Mod) Yönetimi
+const themeToggleBtn = document.getElementById("themeToggleBtn");
+const themeIcon = document.getElementById("themeIcon");
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-bs-theme", theme);
+  localStorage.setItem("theme", theme);
+  if (theme === "dark") {
+    themeIcon.className = "bi bi-sun";
+    themeToggleBtn.title = "Açık temaya geç";
+  } else {
+    themeIcon.className = "bi bi-moon-stars";
+    themeToggleBtn.title = "Koyu temaya geç";
+  }
+}
+
+const savedTheme = localStorage.getItem("theme");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+themeToggleBtn.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-bs-theme");
+  applyTheme(current === "dark" ? "light" : "dark");
+});
+
+// Açılış Ekranı (2 saniye)
+const splashScreen = document.getElementById("splashScreen");
+if (splashScreen) {
+  setTimeout(() => {
+    splashScreen.classList.add("fade-out");
+    setTimeout(() => splashScreen.remove(), 400);
+  }, 2000);
+}

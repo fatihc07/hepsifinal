@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-bs-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +9,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Açılış Ekranı (2 saniye logo) -->
+  <div id="splashScreen" class="splash-screen d-flex flex-column align-items-center justify-content-center">
+    <div class="splash-logo fs-1 fw-bold text-primary">Hepsi<span class="text-body">Final</span></div>
+    <div class="spinner-border spinner-border-sm text-primary mt-3" role="status" aria-hidden="true"></div>
+  </div>
 
   <!-- 1. Row: Tam Ekran 300px Reklam Bannerı -->
   <section class="promo-banner w-100 d-flex align-items-center justify-content-center text-white text-center">
@@ -20,12 +26,12 @@
     </div>
   </section>
 
-  <!-- 2. Row: Menü (Logo, Arama, Konum, Profil, Sepet) -->
-  <header class="sticky-top bg-white border-bottom shadow-sm">
+  <!-- 2. Row: Menü (Logo, Arama, Konum, Tema, Profil, Sepet) -->
+  <header class="sticky-top bg-body border-bottom shadow-sm">
     <div class="container py-3">
       <div class="row align-items-center g-2">
         <div class="col-6 col-lg-2">
-          <a href="#" class="text-decoration-none fs-4 fw-bold text-primary">Hepsi<span class="text-dark">Final</span></a>
+          <a href="#" class="text-decoration-none fs-4 fw-bold text-primary">Hepsi<span class="text-body">Final</span></a>
         </div>
         <div class="col-12 col-lg-5 order-3 order-lg-2">
           <div class="input-group">
@@ -37,7 +43,10 @@
           <button class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1" id="locationBtn">
             <i class="bi bi-geo-alt"></i> <span id="locationText">İstanbul</span>
           </button>
-          <a href="#" class="text-dark text-decoration-none d-flex align-items-center gap-1">
+          <button class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center" id="themeToggleBtn" type="button" title="Koyu temaya geç" aria-label="Tema değiştir">
+            <i class="bi bi-moon-stars" id="themeIcon"></i>
+          </button>
+          <a href="#" class="text-body text-decoration-none d-flex align-items-center gap-1">
             <i class="bi bi-person-circle fs-5"></i> <span class="d-none d-md-inline">Profil</span>
           </a>
           <button class="btn btn-primary position-relative d-flex align-items-center gap-1" id="cartBtn">
@@ -61,7 +70,7 @@
     <section class="mb-5">
       <div class="row g-0">
         <div class="col-lg-8 mb-3 mb-lg-0 pe-lg-2">
-          <div class="featured-card featured-left d-flex flex-column flex-md-row align-items-center p-4 bg-light h-100">
+          <div class="featured-card featured-left d-flex flex-column flex-md-row align-items-center p-4 bg-body-tertiary h-100">
             <img src="https://picsum.photos/seed/laptop/320/220" alt="ProBook X15" class="rounded-3 me-md-4 mb-3 mb-md-0 img-fluid">
             <div>
               <span class="badge bg-primary mb-2">Günün Fırsatı</span>
@@ -72,7 +81,7 @@
           </div>
         </div>
         <div class="col-lg-4 ps-lg-2">
-          <div class="featured-card featured-right d-flex flex-column justify-content-between p-4 bg-light h-100">
+          <div class="featured-card featured-right d-flex flex-column justify-content-between p-4 bg-body-tertiary h-100">
             <img src="https://picsum.photos/seed/headphone/300/160" alt="SoundMax ANC" class="rounded-3 mb-3 img-fluid w-100 object-fit-cover">
             <div>
               <h5 class="fw-bold">SoundMax ANC Pro</h5>

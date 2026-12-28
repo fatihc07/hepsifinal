@@ -49,3 +49,33 @@
   font-weight: 700;
   color: #198754;
 }
+
+body,
+header,
+.card,
+.category-item,
+.featured-card {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+[data-bs-theme="dark"] .promo-banner {
+  background: linear-gradient(135deg, #0a4bb5 0%, #4b0cb8 100%);
+}
+
+[data-bs-theme="dark"] .product-price {
+  color: #4ade80;
+}
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--bs-body-bg);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.splash-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
