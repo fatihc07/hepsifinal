@@ -1,0 +1,51 @@
+.promo-banner {
+  height: 300px;
+  background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
+}
+
+.category-scroll {
+  scrollbar-width: thin;
+}
+
+.category-item {
+  min-width: 120px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.category-item:hover {
+  transform: translateY(-3px);
+}
+
+.category-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+/* 4. Row: İki kartın birbirine yakın kenarlarında en az 15px border-radius */
+.featured-left {
+  border-radius: 8px 18px 18px 8px;
+}
+
+.featured-right {
+  border-radius: 18px 8px 8px 18px;
+}
+
+@media (max-width: 991.98px) {
+  .featured-left,
+  .featured-right {
+    border-radius: 18px;
+  }
+}
+
+.product-card img {
+  height: 190px;
+  object-fit: cover;
+}
+
+.product-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #198754;
+}
