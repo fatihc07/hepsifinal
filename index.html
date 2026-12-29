@@ -16,40 +16,110 @@
     <div class="spinner-border spinner-border-sm text-primary mt-3" role="status" aria-hidden="true"></div>
   </div>
 
-  <!-- 1. Row: Tam Ekran 300px Reklam Bannerı -->
-  <section class="promo-banner w-100 d-flex align-items-center justify-content-center text-white text-center">
-    <div class="container">
-      <span class="badge bg-warning text-dark mb-2 px-3 py-2 rounded-pill">BÜYÜK SEZON İNDİRİMİ</span>
-      <h1 class="display-5 fw-bold mb-2">Teknolojide %40'a Varan Fırsatlar</h1>
-      <p class="lead mb-3">Seçili ürünlerde peşin fiyatına 9 taksit ve aynı gün kargo</p>
-      <a href="#products" class="btn btn-light fw-semibold px-4 rounded-pill">Alışverişe Başla</a>
+  <!-- Üst Duyuru Şeridi -->
+  <div class="top-announcement bg-dark text-white py-1 small" id="topAnnouncement">
+    <div class="container d-flex align-items-center justify-content-between gap-2 flex-wrap">
+      <div class="d-flex align-items-center gap-2 mx-auto mx-md-0">
+        <i class="bi bi-lightning-charge-fill text-warning"></i>
+        <span>2.000 TL üzeri <strong>Ücretsiz Kargo</strong> • Kupon:</span>
+        <button class="btn btn-xs btn-warning text-dark fw-bold py-0 px-2 copy-coupon-btn" data-code="FINAL10" type="button" title="Kopyala">
+          FINAL10 <i class="bi bi-clipboard ms-1"></i>
+        </button>
+      </div>
+      <div class="d-none d-md-flex align-items-center gap-3 text-white-50">
+        <span><i class="bi bi-shield-check me-1 text-success"></i>%100 Güvenli Alışveriş</span>
+        <span><i class="bi bi-truck me-1 text-info"></i>Aynı Gün Kargo</span>
+        <button type="button" class="btn-close btn-close-white btn-sm" id="closeAnnouncement" aria-label="Duyuruyu kapat" style="font-size:0.65rem;"></button>
+      </div>
     </div>
+  </div>
+
+  <!-- 1. Row: Tam Ekran 300px Reklam Bannerı (Slider + Flaş Geri Sayım) -->
+  <section id="promoCarousel" class="carousel slide promo-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slayt 1"></button>
+      <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="1" aria-label="Slayt 2"></button>
+      <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="2" aria-label="Slayt 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="promo-banner promo-slide-1 w-100 d-flex align-items-center justify-content-center text-white text-center">
+          <div class="container">
+            <div class="d-inline-flex align-items-center gap-2 badge bg-warning text-dark mb-2 px-3 py-2 rounded-pill">
+              <i class="bi bi-fire"></i> FLAŞ FIRSAT • BİTİŞE: <span id="flashCountdown" class="font-monospace fw-bold">04:59:59</span>
+            </div>
+            <h1 class="display-5 fw-bold mb-2">Teknolojide %40'a Varan Fırsatlar</h1>
+            <p class="lead mb-3">Seçili ürünlerde peşin fiyatına 9 taksit ve aynı gün kargo</p>
+            <a href="#products" class="btn btn-light fw-semibold px-4 rounded-pill shadow-sm">Alışverişe Başla</a>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="promo-banner promo-slide-2 w-100 d-flex align-items-center justify-content-center text-white text-center">
+          <div class="container">
+            <span class="badge bg-light text-dark mb-2 px-3 py-2 rounded-pill">YENİ ÜYELERE ÖZEL • KOD: HOSGELDIN15</span>
+            <h2 class="display-5 fw-bold mb-2">İlk Siparişte Ekstra %15 İndirim</h2>
+            <p class="lead mb-3">Moda, Ev & Yaşam ve Kozmetik kategorilerinde geçerli</p>
+            <button class="btn btn-warning text-dark fw-semibold px-4 rounded-pill copy-coupon-btn" data-code="HOSGELDIN15" type="button">
+              Kodu Kopyala: HOSGELDIN15
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="promo-banner promo-slide-3 w-100 d-flex align-items-center justify-content-center text-white text-center">
+          <div class="container">
+            <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill">OYUNCU EKİPMANLARI HAFTASI</span>
+            <h2 class="display-5 fw-bold mb-2">Performansını Zirveye Taşı</h2>
+            <p class="lead mb-3">Mekanik klavye, 16000 DPI mouse ve 4K monitörlerde süper fiyatlar</p>
+            <button class="btn btn-light fw-semibold px-4 rounded-pill quick-cat-btn" data-category="Oyun" type="button">Oyun Ürünlerini Gör</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev" aria-label="Önceki">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next" aria-label="Sonraki">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
   </section>
 
-  <!-- 2. Row: Menü (Logo, Arama, Konum, Tema, Profil, Sepet) -->
+  <!-- 2. Row: Menü (Logo, Canlı Arama, Konum, Tema, Karşılaştır, Favori, Profil, Sepet) -->
   <header class="sticky-top bg-body border-bottom shadow-sm">
     <div class="container py-3">
       <div class="row align-items-center g-2">
         <div class="col-6 col-lg-2">
-          <a href="#" class="text-decoration-none fs-4 fw-bold text-primary">Hepsi<span class="text-body">Final</span></a>
+          <a href="#" class="text-decoration-none fs-4 fw-bold text-primary" id="brandLogo">Hepsi<span class="text-body">Final</span></a>
         </div>
-        <div class="col-12 col-lg-5 order-3 order-lg-2">
+        <div class="col-12 col-lg-5 order-3 order-lg-2 position-relative">
           <div class="input-group">
-            <input type="text" id="searchInput" class="form-control" placeholder="Ürün, kategori veya marka ara...">
-            <button class="btn btn-primary" type="button"><i class="bi bi-search"></i></button>
+            <input type="text" id="searchInput" class="form-control" placeholder="Ürün, kategori veya marka ara..." autocomplete="off">
+            <button class="btn btn-outline-secondary d-none" type="button" id="clearSearchBtn" aria-label="Aramayı temizle"><i class="bi bi-x-lg"></i></button>
+            <button class="btn btn-primary" type="button" id="searchBtn" aria-label="Ara"><i class="bi bi-search"></i></button>
           </div>
+          <!-- Canlı Arama Önerileri Dropdown -->
+          <div id="searchDropdown" class="search-dropdown shadow-lg border rounded-3 bg-body d-none"></div>
         </div>
-        <div class="col-6 col-lg-5 order-2 order-lg-3 d-flex align-items-center justify-content-end gap-3">
-          <button class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1" id="locationBtn">
+        <div class="col-6 col-lg-5 order-2 order-lg-3 d-flex align-items-center justify-content-end gap-2">
+          <button class="btn btn-sm btn-outline-secondary d-none d-xl-inline-flex align-items-center gap-1" id="locationBtn" type="button" title="Teslimat şehrini değiştir">
             <i class="bi bi-geo-alt"></i> <span id="locationText">İstanbul</span>
           </button>
           <button class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center" id="themeToggleBtn" type="button" title="Koyu temaya geç" aria-label="Tema değiştir">
             <i class="bi bi-moon-stars" id="themeIcon"></i>
           </button>
-          <a href="#" class="text-body text-decoration-none d-flex align-items-center gap-1">
-            <i class="bi bi-person-circle fs-5"></i> <span class="d-none d-md-inline">Profil</span>
-          </a>
-          <button class="btn btn-primary position-relative d-flex align-items-center gap-1" id="cartBtn">
+          <button class="btn btn-sm btn-outline-info position-relative d-inline-flex align-items-center gap-1" id="compareOpenBtn" type="button" title="Ürün Karşılaştır" data-bs-toggle="modal" data-bs-target="#compareModal">
+            <i class="bi bi-arrow-left-right"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-info text-dark" id="compareCount">0</span>
+          </button>
+          <button class="btn btn-sm btn-outline-danger position-relative d-inline-flex align-items-center gap-1" id="favFilterBtn" type="button" title="Favorilerim">
+            <i class="bi bi-heart"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="favCount">0</span>
+          </button>
+          <button class="btn btn-sm btn-outline-secondary d-none d-md-inline-flex align-items-center gap-1" type="button" data-bs-toggle="modal" data-bs-target="#profileModal">
+            <i class="bi bi-person-circle"></i> <span class="d-none d-lg-inline">Hesabım</span>
+          </button>
+          <button class="btn btn-primary position-relative d-flex align-items-center gap-1" id="cartBtn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
             <i class="bi bi-cart3"></i> <span class="d-none d-sm-inline">Sepet</span>
             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
           </button>
@@ -60,9 +130,46 @@
 
   <main class="container my-4">
 
+    <!-- Güven Rozetleri Şeridi -->
+    <section class="mb-4">
+      <div class="row g-2 text-center">
+        <div class="col-6 col-md-3">
+          <div class="trust-badge p-2 rounded-3 border bg-body-tertiary d-flex align-items-center justify-content-center gap-2 small">
+            <i class="bi bi-truck text-primary fs-5"></i>
+            <span class="fw-medium">24 Saatte Kargo</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="trust-badge p-2 rounded-3 border bg-body-tertiary d-flex align-items-center justify-content-center gap-2 small">
+            <i class="bi bi-shield-lock text-success fs-5"></i>
+            <span class="fw-medium">256-Bit Güvenli Ödeme</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="trust-badge p-2 rounded-3 border bg-body-tertiary d-flex align-items-center justify-content-center gap-2 small">
+            <i class="bi bi-arrow-counterclockwise text-warning fs-5"></i>
+            <span class="fw-medium">14 Gün Kolay İade</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="trust-badge p-2 rounded-3 border bg-body-tertiary d-flex align-items-center justify-content-center gap-2 small">
+            <i class="bi bi-credit-card text-info fs-5"></i>
+            <span class="fw-medium">9 Aya Varan Taksit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. Row: Yatayda Kayan Resimler ve Kategori Başlıkları -->
     <section class="mb-5">
-      <h5 class="fw-bold mb-3">Kategoriler</h5>
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h5 class="fw-bold mb-0">Kategoriler</h5>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-sm btn-outline-secondary rounded-circle d-none d-md-inline-flex" id="catPrevBtn" type="button" aria-label="Sola kaydır"><i class="bi bi-chevron-left"></i></button>
+          <button class="btn btn-sm btn-outline-secondary rounded-circle d-none d-md-inline-flex" id="catNextBtn" type="button" aria-label="Sağa kaydır"><i class="bi bi-chevron-right"></i></button>
+          <button class="btn btn-sm btn-link text-decoration-none p-0 ms-1" id="resetCategoryBtn" type="button">Tümünü Göster</button>
+        </div>
+      </div>
       <div class="category-scroll d-flex gap-3 overflow-auto pb-2" id="categoryList"></div>
     </section>
 
@@ -70,60 +177,458 @@
     <section class="mb-5">
       <div class="row g-0">
         <div class="col-lg-8 mb-3 mb-lg-0 pe-lg-2">
-          <div class="featured-card featured-left d-flex flex-column flex-md-row align-items-center p-4 bg-body-tertiary h-100">
-            <img src="https://picsum.photos/seed/laptop/320/220" alt="ProBook X15" class="rounded-3 me-md-4 mb-3 mb-md-0 img-fluid">
+          <div class="featured-card featured-left d-flex flex-column flex-md-row align-items-center p-4 bg-body-tertiary h-100 border">
+            <img src="https://picsum.photos/seed/laptop/320/220" alt="ProBook X15 Ultra" class="rounded-3 me-md-4 mb-3 mb-md-0 img-fluid open-detail" data-id="101" style="cursor:pointer;">
             <div>
-              <span class="badge bg-primary mb-2">Günün Fırsatı</span>
-              <h4 class="fw-bold">ProBook X15 Ultra</h4>
-              <p class="text-muted mb-2">16 GB RAM, 512 GB NVMe SSD ve 14 saat pil ömrü ile iş ve oyun için ideal.</p>
-              <span class="fs-5 fw-bold text-success">28.999 TL</span>
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-primary">Günün Fırsatı</span>
+                <span class="badge bg-danger-subtle text-danger">Son 4 Ürün</span>
+              </div>
+              <h4 class="fw-bold open-detail" data-id="101" style="cursor:pointer;">ProBook X15 Ultra</h4>
+              <p class="text-muted mb-3">16 GB RAM, 512 GB NVMe SSD ve 14 saat pil ömrü ile iş ve oyun için ideal.</p>
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <div>
+                  <div class="text-muted text-decoration-line-through small">33.499 TL</div>
+                  <span class="fs-5 fw-bold product-price">28.999 TL</span>
+                </div>
+                <button class="btn btn-sm btn-primary featured-add-btn" data-id="101" type="button">
+                  <i class="bi bi-cart-plus me-1"></i>Sepete Ekle
+                </button>
+                <button class="btn btn-sm btn-outline-secondary open-detail" data-id="101" type="button">İncele</button>
+              </div>
             </div>
           </div>
         </div>
         <div class="col-lg-4 ps-lg-2">
-          <div class="featured-card featured-right d-flex flex-column justify-content-between p-4 bg-body-tertiary h-100">
-            <img src="https://picsum.photos/seed/headphone/300/160" alt="SoundMax ANC" class="rounded-3 mb-3 img-fluid w-100 object-fit-cover">
+          <div class="featured-card featured-right d-flex flex-column justify-content-between p-4 bg-body-tertiary h-100 border">
+            <img src="https://picsum.photos/seed/headphone/300/160" alt="SoundMax ANC Pro" class="rounded-3 mb-3 img-fluid w-100 object-fit-cover open-detail" data-id="102" style="cursor:pointer; max-height:160px;">
             <div>
-              <h5 class="fw-bold">SoundMax ANC Pro</h5>
-              <p class="text-muted small mb-2">Aktif gürültü engelleme ve 40 saat kesintisiz müzik.</p>
-              <span class="fs-5 fw-bold text-success">3.499 TL</span>
+              <span class="badge bg-success-subtle text-success mb-2">Çok Satan</span>
+              <h5 class="fw-bold open-detail" data-id="102" style="cursor:pointer;">SoundMax ANC Pro</h5>
+              <p class="text-muted small mb-3">Aktif gürültü engelleme ve 40 saat kesintisiz müzik.</p>
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <span class="fs-5 fw-bold product-price">3.499 TL</span>
+                <button class="btn btn-sm btn-primary featured-add-btn" data-id="102" type="button">
+                  <i class="bi bi-cart-plus me-1"></i>Sepete Ekle
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Row: Ürün Kartları -->
+    <!-- 5. Row: Ürün Kartları + Gelişmiş Filtre & Sıralama Barı -->
     <section id="products" class="mb-5">
-      <h5 class="fw-bold mb-3">Öne Çıkan Ürünler</h5>
+      <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-3">
+        <div>
+          <h5 class="fw-bold mb-0" id="productsHeading">Öne Çıkan Ürünler</h5>
+          <small class="text-muted" id="resultCount"></small>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <select class="form-select form-select-sm w-auto" id="priceRangeSelect" aria-label="Fiyat Aralığı">
+            <option value="all">Tüm Fiyatlar</option>
+            <option value="0-1000">1.000 TL ve altı</option>
+            <option value="1000-3000">1.000 TL - 3.000 TL</option>
+            <option value="3000-10000">3.000 TL - 10.000 TL</option>
+          </select>
+
+          <select class="form-select form-select-sm w-auto" id="ratingFilterSelect" aria-label="Minimum Puan">
+            <option value="0">Tüm Puanlar</option>
+            <option value="4.5">4.5 ★ ve üzeri</option>
+            <option value="4.8">4.8 ★ ve üzeri</option>
+          </select>
+
+          <div class="form-check form-switch mb-0 ms-1">
+            <input class="form-check-input" type="checkbox" role="switch" id="discountOnlySwitch">
+            <label class="form-check-label small" for="discountOnlySwitch">Sadece İndirimli</label>
+          </div>
+
+          <select class="form-select form-select-sm w-auto" id="sortSelect" aria-label="Sıralama">
+            <option value="default">Önerilen Sıralama</option>
+            <option value="price-asc">Fiyat: Artan</option>
+            <option value="price-desc">Fiyat: Azalan</option>
+            <option value="rating-desc">En Yüksek Puan</option>
+            <option value="reviews-desc">En Çok Değerlendirilen</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Aktif Filtre Çipleri -->
+      <div id="activeFilterChips" class="d-flex flex-wrap gap-2 mb-3"></div>
+
       <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" id="productGrid"></div>
+    </section>
+
+    <!-- Son Gezilen Ürünler -->
+    <section id="recentlyViewedSection" class="mb-5 d-none">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-clock-history me-2 text-primary"></i>Son Gezdiğiniz Ürünler</h5>
+        <button class="btn btn-sm btn-link text-decoration-none p-0 text-muted" id="clearRecentBtn" type="button">Temizle</button>
+      </div>
+      <div class="d-flex gap-3 overflow-auto pb-2 category-scroll" id="recentlyViewedList"></div>
     </section>
 
   </main>
 
-  <!-- 6. Row: Footer (SSS & Şirket Hakkında) -->
+  <!-- 6. Row: Footer (SSS Akordeon, Şirket Hakkında, E-Bülten) -->
   <footer class="bg-dark text-light py-5 mt-5">
     <div class="container">
       <div class="row g-4">
-        <div class="col-md-6">
+        <div class="col-lg-5">
           <h5 class="fw-bold mb-3">Sık Sorulan Sorular</h5>
-          <ul class="list-unstyled small text-secondary">
-            <li class="mb-2"><strong class="text-light">Kargo ne zaman ulaşır?</strong> Siparişleriniz 24 saat içinde kargoya verilir.</li>
-            <li class="mb-2"><strong class="text-light">İade süreci nasıl işler?</strong> 14 gün içinde ücretsiz iade hakkınız vardır.</li>
-            <li><strong class="text-light">Taksit seçenekleri nelerdir?</strong> Tüm kredi kartlarına 9 aya varan taksit imkanı sunulur.</li>
-          </ul>
+          <div class="accordion accordion-flush footer-accordion" id="faqAccordion">
+            <div class="accordion-item bg-transparent border-secondary">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-light small py-2 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  Kargo ne zaman ulaşır?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small px-0 pt-0">
+                  Saat 16:00'a kadar verilen siparişler aynı gün, sonraki siparişler en geç 24 saat içinde kargoya verilir.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-secondary">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-light small py-2 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  İade süreci nasıl işler?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small px-0 pt-0">
+                  Teslim tarihinden itibaren 14 gün içinde kapıdan ücretsiz kargo ile kolayca iade edebilirsiniz.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-transparent border-secondary">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-transparent text-light small py-2 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  Taksit ve kupon seçenekleri nelerdir?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small px-0 pt-0">
+                  Tüm kredi kartlarına 9 aya varan taksit imkanı sunulur. Sepette <strong>FINAL10</strong> veya <strong>HOSGELDIN15</strong> kuponlarını kullanabilirsiniz.
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="col-md-6">
+        <div class="col-lg-4">
           <h5 class="fw-bold mb-3">Şirketimiz Hakkında</h5>
-          <p class="small text-secondary mb-0">
+          <p class="small text-secondary mb-3">
             HepsiFinal, 2026 yılında güvenli, hızlı ve erişilebilir online alışveriş deneyimi sunmak amacıyla kurulmuştur.
             Binlerce seçkin marka ve doğrulanmış satıcıyla teknoloji, moda ve yaşam kategorilerinde kaliteli ürünleri
             uygun fiyatlarla kapınıza ulaştırıyoruz.
           </p>
+          <div class="d-flex gap-3 fs-5 text-secondary">
+            <i class="bi bi-credit-card-2-front" title="Kredi Kartı"></i>
+            <i class="bi bi-shield-check" title="3D Secure"></i>
+            <i class="bi bi-truck" title="Hızlı Kargo"></i>
+          </div>
         </div>
+        <div class="col-lg-3">
+          <h5 class="fw-bold mb-3">Fırsatlardan Haberdar Ol</h5>
+          <p class="small text-secondary">Haftalık indirimler ve özel kuponlar için bültenimize katılın.</p>
+          <form id="newsletterForm" class="input-group input-group-sm">
+            <input type="email" id="newsletterEmail" class="form-control" placeholder="E-posta adresiniz" required>
+            <button class="btn btn-primary" type="submit">Katıl</button>
+          </form>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary">
+        <span>© 2026 HepsiFinal E-Ticaret A.Ş. Tüm hakları saklıdır.</span>
+        <span>v3.0 — Modern E-Ticaret Deneyimi</span>
       </div>
     </div>
   </footer>
+
+  <!-- Yukarı Çık Butonu -->
+  <button id="backToTopBtn" class="btn btn-primary rounded-circle shadow back-to-top d-none" type="button" aria-label="Yukarı çık">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Sepet Çekmecesi (Offcanvas) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel"><i class="bi bi-cart3 me-2"></i>Sepetim</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="freeShippingBox" class="mb-3 d-none">
+        <div id="freeShippingText" class="small mb-1"></div>
+        <div class="progress" style="height: 6px;">
+          <div id="freeShippingBar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+        </div>
+      </div>
+      <div id="cartItems" class="flex-grow-1 overflow-auto"></div>
+
+      <div id="cartFooter" class="border-top pt-3 mt-3 d-none">
+        <div class="input-group input-group-sm mb-2">
+          <input type="text" id="couponInput" class="form-control" placeholder="Kupon (FINAL10, HOSGELDIN15, KARGO)">
+          <button class="btn btn-outline-primary" type="button" id="applyCouponBtn">Uygula</button>
+        </div>
+        <div id="activeCouponBadge" class="mb-2 d-none"></div>
+        <div class="d-flex justify-content-between small text-muted mb-1">
+          <span>Ara Toplam</span>
+          <span id="cartSubtotal">0 TL</span>
+        </div>
+        <div class="d-flex justify-content-between small text-success mb-1 d-none" id="discountRow">
+          <span id="discountLabel">İndirim</span>
+          <span id="cartDiscount">-0 TL</span>
+        </div>
+        <div class="d-flex justify-content-between small text-muted mb-2">
+          <span>Kargo</span>
+          <span id="cartShipping">0 TL</span>
+        </div>
+        <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+          <span>Toplam</span>
+          <span id="cartTotal" class="product-price">0 TL</span>
+        </div>
+        <div class="d-grid gap-2">
+          <button class="btn btn-success fw-semibold" id="openCheckoutBtn" type="button">Ödemeye Geç</button>
+          <button class="btn btn-sm btn-outline-danger" id="clearCartBtn" type="button">Sepeti Temizle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ürün Detay Modalı (Galeri, Varyant, Taksit Tablosu, Yorumlar) -->
+  <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="detailTitle">Ürün Detayı</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <img id="detailImg" src="" alt="" class="img-fluid rounded-3 w-100 object-fit-cover mb-2 border" style="height: 260px;">
+              <div id="detailThumbs" class="d-flex gap-2"></div>
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge bg-secondary" id="detailCategory"></span>
+                <span class="small text-muted" id="detailStock"></span>
+              </div>
+              <div class="text-warning small mb-2"><i class="bi bi-star-fill"></i> <span id="detailRating"></span></div>
+              <p class="text-muted small mb-3" id="detailDesc"></p>
+
+              <!-- Varyant Seçimi -->
+              <div class="mb-3" id="detailVariantBox">
+                <label class="form-label small fw-semibold mb-1">Seçenek / Renk:</label>
+                <div id="detailVariants" class="d-flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="small text-muted mb-2"><i class="bi bi-credit-card me-1"></i><span id="detailInstallment"></span></div>
+              <div class="d-flex align-items-baseline gap-2 mb-3">
+                <span class="fs-4 fw-bold product-price" id="detailPrice"></span>
+                <span class="text-muted text-decoration-line-through small" id="detailOldPrice"></span>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-primary flex-grow-1" id="detailAddToCartBtn" type="button">
+                  <i class="bi bi-cart-plus me-1"></i>Sepete Ekle
+                </button>
+                <button class="btn btn-outline-info" id="detailCompareBtn" type="button" title="Karşılaştır">
+                  <i class="bi bi-arrow-left-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <!-- Detay Sekmeleri: Taksit Seçenekleri & Yorumlar -->
+          <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active small fw-semibold" data-bs-toggle="tab" data-bs-target="#tabReviews" type="button" role="tab">
+                Değerlendirmeler (<span id="reviewTabCount">0</span>)
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link small fw-semibold" data-bs-toggle="tab" data-bs-target="#tabInstallments" type="button" role="tab">
+                Taksit Seçenekleri
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tabReviews" role="tabpanel">
+              <div id="reviewList" class="mb-3"></div>
+              <form id="reviewForm" class="p-3 bg-body-tertiary rounded-3 border">
+                <div class="fw-semibold small mb-2">Yorum Yaz</div>
+                <div class="row g-2 mb-2">
+                  <div class="col-sm-6">
+                    <input type="text" id="reviewAuthor" class="form-control form-control-sm" placeholder="Adınız" required>
+                  </div>
+                  <div class="col-sm-6">
+                    <select id="reviewScore" class="form-select form-select-sm">
+                      <option value="5">★★★★★ (5 Yıldız)</option>
+                      <option value="4">★★★★☆ (4 Yıldız)</option>
+                      <option value="3">★★★☆☆ (3 Yıldız)</option>
+                      <option value="2">★★☆☆☆ (2 Yıldız)</option>
+                      <option value="1">★☆☆☆☆ (1 Yıldız)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="input-group input-group-sm">
+                  <input type="text" id="reviewText" class="form-control" placeholder="Ürün hakkında düşünceleriniz..." required>
+                  <button class="btn btn-primary" type="submit">Gönder</button>
+                </div>
+              </form>
+            </div>
+            <div class="tab-pane fade" id="tabInstallments" role="tabpanel">
+              <table class="table table-sm table-bordered small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Taksit Sayısı</th>
+                    <th>Aylık Tutar</th>
+                    <th>Toplam Tutar</th>
+                  </tr>
+                </thead>
+                <tbody id="installmentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ürün Karşılaştırma Modalı -->
+  <div class="modal fade" id="compareModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="bi bi-arrow-left-right me-2 text-info"></i>Ürün Karşılaştırma (En fazla 3 ürün)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body" id="compareBody"></div>
+        <div class="modal-footer">
+          <button class="btn btn-sm btn-outline-danger" id="clearCompareBtn" type="button">Listeyi Temizle</button>
+          <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal" type="button">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ödeme (Checkout) Modalı -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="bi bi-lock-fill me-2 text-success"></i>Güvenli Ödeme</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <form id="checkoutForm">
+          <div class="modal-body">
+            <div class="alert alert-light border d-flex justify-content-between align-items-center py-2 mb-3">
+              <span class="small fw-semibold">Ödenecek Tutar:</span>
+              <span class="fs-5 fw-bold product-price" id="checkoutTotalDisplay">0 TL</span>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">Ad Soyad</label>
+              <input type="text" id="checkoutName" class="form-control form-control-sm" placeholder="Örn: Ahmet Yılmaz" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">Teslimat Adresi</label>
+              <textarea id="checkoutAddress" class="form-control form-control-sm" rows="2" placeholder="Mahalle, sokak, bina no..." required></textarea>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">Kart Numarası (Demo)</label>
+              <input type="text" id="checkoutCard" class="form-control form-control-sm" placeholder="4543 6000 1234 5678" maxlength="19" required>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Son Kullanma</label>
+                <input type="text" class="form-control form-control-sm" placeholder="12/28" maxlength="5" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-semibold">CVV</label>
+                <input type="text" class="form-control form-control-sm" placeholder="123" maxlength="3" required>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+            <button type="submit" class="btn btn-success fw-semibold">Siparişi Onayla</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gelişmiş Profil Modalı (Sekmeli: Bilgilerim, Siparişlerim, Kuponlarım) -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="bi bi-person-circle me-2"></i>Hesabım</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-pills mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active btn-sm" data-bs-toggle="tab" data-bs-target="#profileInfoTab" type="button" role="tab">Bilgilerim</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link btn-sm" data-bs-toggle="tab" data-bs-target="#profileOrdersTab" type="button" role="tab">
+                Siparişlerim <span class="badge bg-secondary ms-1" id="orderCountBadge">0</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link btn-sm" data-bs-toggle="tab" data-bs-target="#profileCouponsTab" type="button" role="tab">Kuponlarım</button>
+            </li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="profileInfoTab" role="tabpanel">
+              <div class="p-3 bg-body-tertiary rounded-3 border">
+                <p class="mb-2"><strong>Kullanıcı:</strong> <span id="profileUserName">Misafir Müşteri</span></p>
+                <p class="mb-2"><strong>Teslimat Şehri:</strong> <span id="profileCity">İstanbul</span></p>
+                <p class="mb-0 text-muted small">Sepetiniz, favorileriniz, yorumlarınız ve geçmiş siparişleriniz tarayıcınızda otomatik olarak saklanır.</p>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="profileOrdersTab" role="tabpanel">
+              <div id="orderHistoryList"></div>
+            </div>
+            <div class="tab-pane fade" id="profileCouponsTab" role="tabpanel">
+              <div class="list-group">
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="fw-bold">FINAL10</div>
+                    <small class="text-muted">Tüm sepetlerde %10 indirim</small>
+                  </div>
+                  <button class="btn btn-sm btn-outline-primary copy-coupon-btn" data-code="FINAL10" type="button">Kopyala</button>
+                </div>
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="fw-bold">HOSGELDIN15</div>
+                    <small class="text-muted">Yeni üyelere özel %15 indirim</small>
+                  </div>
+                  <button class="btn btn-sm btn-outline-primary copy-coupon-btn" data-code="HOSGELDIN15" type="button">Kopyala</button>
+                </div>
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="fw-bold">KARGO</div>
+                    <small class="text-muted">Alt limitsiz ücretsiz kargo</small>
+                  </div>
+                  <button class="btn btn-sm btn-outline-primary copy-coupon-btn" data-code="KARGO" type="button">Kopyala</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirim Alanı -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="script.js"></script>

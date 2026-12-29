@@ -1,25 +1,76 @@
+/* 1. Row: Tam Ekran 300px Reklam Bannerı */
 .promo-banner {
   height: 300px;
+}
+
+.promo-slide-1 {
   background: linear-gradient(135deg, #0d6efd 0%, #6610f2 100%);
 }
 
+.promo-slide-2 {
+  background: linear-gradient(135deg, #d63384 0%, #fd7e14 100%);
+}
+
+.promo-slide-3 {
+  background: linear-gradient(135deg, #198754 0%, #0dcaf0 100%);
+}
+
+[data-bs-theme="dark"] .promo-slide-1 {
+  background: linear-gradient(135deg, #0a4bb5 0%, #4b0cb8 100%);
+}
+
+[data-bs-theme="dark"] .promo-slide-2 {
+  background: linear-gradient(135deg, #9d174d 0%, #c2410c 100%);
+}
+
+[data-bs-theme="dark"] .promo-slide-3 {
+  background: linear-gradient(135deg, #115e38 0%, #087990 100%);
+}
+
+/* Canlı Arama Dropdown */
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.search-suggestion-item {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.search-suggestion-item:hover {
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* Kategoriler */
 .category-scroll {
   scrollbar-width: thin;
+  scroll-behavior: smooth;
 }
 
 .category-item {
-  min-width: 120px;
+  min-width: 124px;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .category-item:hover {
   transform: translateY(-3px);
 }
 
+.category-item.active {
+  border-color: #0d6efd !important;
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.25) !important;
+}
+
 .category-item img {
-  width: 80px;
-  height: 80px;
+  width: 76px;
+  height: 76px;
   object-fit: cover;
 }
 
@@ -39,33 +90,131 @@
   }
 }
 
-.product-card img {
+/* Ürün Kartları */
+.product-card {
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.product-img-wrap {
+  overflow: hidden;
   height: 190px;
+}
+
+.product-card .card-img-top {
+  height: 100%;
+  width: 100%;
   object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover .card-img-top {
+  transform: scale(1.05);
 }
 
 .product-price {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #198754;
-}
-
-body,
-header,
-.card,
-.category-item,
-.featured-card {
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-}
-
-[data-bs-theme="dark"] .promo-banner {
-  background: linear-gradient(135deg, #0a4bb5 0%, #4b0cb8 100%);
 }
 
 [data-bs-theme="dark"] .product-price {
   color: #4ade80;
 }
 
+.card-action-btns {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2;
+}
+
+.icon-circle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.discount-badge-wrap {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 2;
+}
+
+/* Detay Modalı Küçük Görseller */
+.detail-thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.detail-thumb.active,
+.detail-thumb:hover {
+  opacity: 1;
+  border-color: #0d6efd !important;
+}
+
+/* Son Gezilen Kartlar */
+.recent-card {
+  min-width: 180px;
+  max-width: 180px;
+  cursor: pointer;
+}
+
+/* Yukarı Çık Butonu */
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 44px;
+  height: 44px;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footer Akordeon */
+.footer-accordion .accordion-button::after {
+  filter: invert(1);
+}
+
+.footer-accordion .accordion-button:not(.collapsed) {
+  box-shadow: none;
+  color: #0dcaf0 !important;
+}
+
+/* Tema Geçişleri */
+body,
+header,
+.card,
+.category-item,
+.featured-card,
+.trust-badge {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Açılış Ekranı */
 .splash-screen {
   position: fixed;
   inset: 0;
